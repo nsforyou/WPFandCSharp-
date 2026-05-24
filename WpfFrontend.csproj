@@ -1,0 +1,102 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+      PropertyGroup = 项目基础配置
+
+      这里定义：
+      1. 程序类型
+      2. .NET 目标版本
+      3. 编译器特性
+      4. 是否启用 WPF
+  -->
+  <PropertyGroup>
+
+    <!--
+        WinExe = Windows 图形程序
+
+        编译后生成：
+            xxx.exe
+
+        特点：
+        - 启动时不显示黑色控制台窗口
+        - 适用于 WPF、WinForms
+
+        如果改成 Exe：
+        会额外出现控制台窗口
+    -->
+    <OutputType>WinExe</OutputType>
+
+    <!--
+        目标运行框架（Target Framework）
+
+        net9.0-windows 表示：
+
+            .NET 9
+            +
+            Windows 专用 API
+
+        允许使用：
+            WPF
+            WinForms
+            Windows API
+    -->
+    <TargetFramework>net9.0-windows</TargetFramework>
+
+    <!--
+        启用 Nullable Reference Types
+
+        编译器会检查：
+
+            string? 允许为空
+            string  不允许为空
+
+        作用：
+            减少 NullReferenceException
+            提高代码安全性
+
+        推荐始终开启
+    -->
+    <Nullable>enable</Nullable>
+
+    <!--
+        启用隐式 using
+
+        编译器自动添加常用命名空间：
+
+            System
+            System.Collections.Generic
+            System.Linq
+            System.Threading.Tasks
+
+        因此很多文件无需再写：
+
+            using System;
+
+        推荐开启
+    -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!--
+        启用 WPF 支持
+
+        开启后 MSBuild 会：
+
+        1. 编译 XAML
+        2. 生成 BAML
+        3. 自动关联 .xaml.cs
+        4. 引用 WPF 运行库
+
+        如果删除：
+
+            Window
+            Grid
+            Button
+            DataGrid
+
+        等 WPF 控件将无法使用
+    -->
+    <UseWPF>true</UseWPF>
+
+  </PropertyGroup>
+
+</Project>

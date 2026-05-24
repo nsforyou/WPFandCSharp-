@@ -1,0 +1,11 @@
+# 编译产物
+bin/
+obj/
+
+# IDE 临时文件
+.vs/
+*.user
+*.suo
+
+# Claude Code
+.claude/
